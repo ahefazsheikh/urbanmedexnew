@@ -19,15 +19,24 @@ app.use(express.static(path.join(__dirname, "public")));
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(cors());
-app.use(express.static("public"));
+// app.use(express.static("public"));
 app.use("/uploads", express.static(path.join(__dirname, "public/uploads")));
-app.use(express.static(path.join(__dirname, "../frontend")));
+// app.use(express.static(path.join(__dirname, "../frontend")));
+
+const PORT = process.env.PORT || 3000;
+
+app.set("trust proxy", 1);
 
 app.use(
   session({
-    secret: "urbanmedex-secret-key",
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
+    cookie: {
+      secure: "auto",
+      httpOnly: true,
+      sameSite: "lax"
+    }
   })
 );
 
@@ -37,7 +46,6 @@ app.use("/api", apiRoutes);
 app.use("/product", productroute);
 app.use("/", authRoutes);
 
-const PORT = process.env.PORT || 3000;
 
 app.get("/", (req, res) => {
   res.send("🚀 UrbanMedex Backend (Supabase) is running successfully!");

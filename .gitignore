@@ -10,6 +10,7 @@ cleanup-unassigned-images.cjs
 match-remaining-images.cjs
 migrate-product-images.cjs
 upload-remaining-images.cjs
+update-manually-matched-images.cjs
 
 # Generated migration reports and data
 image-inventory.csv
