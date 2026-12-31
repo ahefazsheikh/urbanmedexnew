@@ -1,10 +1,30 @@
 // ✅ Use same-origin requests so it works locally & after deployment
-const API_BASE_URL = "";  
+const API_BASE_URL = "";
 
 function normalizePageId(name) {
-  return name
-    .toLowerCase()
-    .replace(/\s+/g, "-"); // remove spaces
+  const categoryMap = {
+    "antiviral antibiotic": "antiviral-antibiotic",
+    "avanafil tablets": "avanafil",
+    "dapoxetine": "dapoxetine",
+    "hair loss treatment": "hair-loss",
+    "kamagra all range": "kamagra",
+    "modafinil and armodafinil": "modafinil-armodafinil",
+    "othersmedicine-2": "others",
+    "pain killer": "pain-killer",
+    "best seller": "best-seller",
+    "sildenafil tablets": "sildenafil",
+    "skin creams": "skin-cream",
+    "sleeping pills": "sleeping-pills",
+    "steroids": "steroid",
+    "tadalafil tabltes": "tadalafil",
+    "vardenafil tablets": "vardenafil",
+    "weight-loss": "weight-loss"
+  };
+
+  const normalizedName = name.trim().toLowerCase();
+
+  return categoryMap[normalizedName] ||
+    normalizedName.replace(/\s+/g, "-");
 }
 
 function loadProducts(pageId, containerId = "product-list") {
