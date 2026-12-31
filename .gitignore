@@ -1,1 +1,13 @@
-node_modules.DS_Store
+node_modules
+
+# Temporary migration scripts
+check-image-migration.cjs
+cleanup-unassigned-images.cjs
+match-remaining-images.cjs
+migrate-product-images.cjs
+upload-remaining-images.cjs
+
+# Generated migration reports and data
+image-inventory.csv
+image-migration-preview.json
+remaining-image-match-report.csv

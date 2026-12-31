@@ -62,7 +62,7 @@ exports.addProduct = async (req, res) => {
     }
 
     const { error: insertError } = await supabase.from("products").insert([
-      { name, category, pageId, details, description, image: imageUrl },
+      { name, category, details, description, imageUrl },
     ]);
 
     if (insertError) throw insertError;
@@ -108,7 +108,7 @@ exports.updateProduct = async (req, res) => {
         .from("products")
         .getPublicUrl(filePath);
 
-      updateData.image = publicUrlData.publicUrl;
+      updateData.imageUrl = publicUrlData.publicUrl;
     }
 
     const { error: updateError } = await supabase

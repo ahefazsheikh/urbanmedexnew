@@ -10,7 +10,7 @@ router.get("/products", async (req, res) => {
 
     if (pageId) {
       // filter by category/pageId
-      query = query.eq("pageId", pageId); 
+      query = query.eq("category", pageId); 
     }
 
     const { data: products, error } = await query;

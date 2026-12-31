@@ -4,7 +4,7 @@ const API_BASE_URL = "";
 function normalizePageId(name) {
   return name
     .toLowerCase()
-    .replace(/\s+/g, ""); // remove spaces
+    .replace(/\s+/g, "-"); // remove spaces
 }
 
 function loadProducts(pageId, containerId = "product-list") {
@@ -29,7 +29,7 @@ function loadProducts(pageId, containerId = "product-list") {
             <div class="product__img position-relative text-center">
               <!-- ✅ Use relative link to /product/:id -->
               <a href="/product/${p.id}">
-                <img src="${p.image || 'assets/images/placeholder.png'}" 
+                <img src="${p.imageUrl || 'assets/images/placeholder.png'}"
                      alt="${p.name}" 
                      class="img-fluid rounded w-100" 
                      loading="lazy">
